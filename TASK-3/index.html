@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Interactive Hub - TASK 3</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <i class="fas fa-rocket"></i>
+          <span>Advanced Hub</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#quiz" class="nav-link">Interactive Quiz</a></li>
+          <li><a href="#carousel" class="nav-link">Image Carousel</a></li>
+          <li><a href="#api" class="nav-link">Live Data</a></li>
+          <li><a href="#responsive" class="nav-link">Responsive Demo</a></li>
+        </ul>
+        <div class="theme-toggle" id="themeToggle">
+          <i class="fas fa-palette"></i>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">
+              <span class="gradient-text">Advanced Interactive</span><br />
+              Web Development Hub
+            </h1>
+            <p class="hero-description">
+              Master advanced CSS responsive design, interactive JavaScript
+              components, and real-time API integration. Build stunning, dynamic
+              web applications with modern technologies and best practices.
+            </p>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Interactive Components</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Responsive Design</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">4</span>
+                <span class="stat-label">API Integration</span>
+              </div>
+            </div>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" id="exploreBtn">
+                <i class="fas fa-play"></i>
+                Explore Features
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="floating-cards">
+              <div class="float-card card-1">
+                <i class="fas fa-question-circle"></i>
+                <span>Interactive Quiz</span>
+              </div>
+              <div class="float-card card-2">
+                <i class="fas fa-images"></i>
+                <span>Image Carousel</span>
+              </div>
+              <div class="float-card card-3">
+                <i class="fas fa-cloud-download-alt"></i>
+                <span>API Integration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bg-pattern"></div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="quiz-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive JavaScript Quiz</h2>
+          <p>
+            Test your knowledge with this dynamic quiz powered by modern
+            JavaScript
+          </p>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="quiz-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-text" id="progressText">1 / 5</span>
+            </div>
+            <div class="quiz-score" id="quizScore">Score: 0</div>
+          </div>
+
+          <div class="quiz-content">
+            <div class="question-container" id="questionContainer">
+              <h3 class="question-text" id="questionText">
+                Loading question...
+              </h3>
+              <div class="options-container" id="optionsContainer">
+                <!-- Options will be dynamically added -->
+              </div>
+            </div>
+
+            <div class="quiz-controls">
+              <button class="btn btn-secondary" id="prevBtn" disabled>
+                <i class="fas fa-chevron-left"></i>
+                Previous
+              </button>
+              <button class="btn btn-primary" id="nextBtn" disabled>
+                Next
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-results" id="quizResults" style="display: none">
+            <div class="results-content">
+              <div class="results-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <h3 id="resultsTitle">Quiz Complete!</h3>
+              <div class="final-score" id="finalScore">0 / 5</div>
+              <p id="resultsMessage">Great job!</p>
+              <button class="btn btn-primary" id="restartBtn">
+                <i class="fas fa-redo"></i>
+                Restart Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image Carousel Section -->
+    <section id="carousel" class="carousel-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Advanced Image Carousel</h2>
+          <p>
+            Interactive image gallery with smooth transitions and touch support
+          </p>
+        </div>
+
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Images will be dynamically loaded -->
+            </div>
+
+            <button class="carousel-btn carousel-btn-prev" id="carouselPrev">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn carousel-btn-next" id="carouselNext">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-indicators" id="carouselIndicators">
+              <!-- Indicators will be dynamically added -->
+            </div>
+          </div>
+
+          <div class="carousel-info">
+            <h3 id="carouselTitle">Beautiful Landscapes</h3>
+            <p id="carouselDescription">
+              Explore stunning imagery from around the world
+            </p>
+            <div class="carousel-controls">
+              <button class="control-btn" id="playPauseBtn">
+                <i class="fas fa-pause"></i>
+                <span>Pause</span>
+              </button>
+              <button class="control-btn" id="shuffleBtn">
+                <i class="fas fa-random"></i>
+                <span>Shuffle</span>
+              </button>
+              <button class="control-btn" id="fullscreenBtn">
+                <i class="fas fa-expand"></i>
+                <span>Fullscreen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Integration Section -->
+    <section id="api" class="api-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Live API Data Integration</h2>
+          <p>
+            Real-time data fetching and display using modern JavaScript APIs
+          </p>
+        </div>
+
+        <div class="api-grid">
+          <!-- Weather Widget -->
+          <div class="api-widget weather-widget">
+            <div class="widget-header">
+              <i class="fas fa-cloud-sun"></i>
+              <h3>Weather Data</h3>
+              <button class="refresh-btn" id="refreshWeather">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+            <div class="widget-content" id="weatherContent">
+              <div class="loading-spinner" id="weatherLoading">
+                <div class="spinner"></div>
+                <span>Loading weather data...</span>
+              </div>
+              <div class="weather-info" id="weatherInfo" style="display: none">
+                <!-- Weather data will be populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quote Widget -->
+          <div class="api-widget quote-widget">
+            <div class="widget-header">
+              <i class="fas fa-quote-left"></i>
+              <h3>Daily Inspiration</h3>
+              <button class="refresh-btn" id="refreshQuote">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+            <div class="widget-content" id="quoteContent">
+              <div class="loading-spinner" id="quoteLoading">
+                <div class="spinner"></div>
+                <span>Loading quote...</span>
+              </div>
+              <div class="quote-info" id="quoteInfo" style="display: none">
+                <!-- Quote data will be populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Facts Widget -->
+          <div class="api-widget facts-widget">
+            <div class="widget-header">
+              <i class="fas fa-lightbulb"></i>
+              <h3>Random Facts</h3>
+              <button class="refresh-btn" id="refreshFacts">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+            <div class="widget-content" id="factsContent">
+              <div class="loading-spinner" id="factsLoading">
+                <div class="spinner"></div>
+                <span>Loading facts...</span>
+              </div>
+              <div class="fact-info" id="factInfo" style="display: none">
+                <!-- Fact data will be populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- News Widget -->
+          <div class="api-widget news-widget">
+            <div class="widget-header">
+              <i class="fas fa-newspaper"></i>
+              <h3>Tech News</h3>
+              <button class="refresh-btn" id="refreshNews">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+            <div class="widget-content" id="newsContent">
+              <div class="loading-spinner" id="newsLoading">
+                <div class="spinner"></div>
+                <span>Loading news...</span>
+              </div>
+              <div class="news-list" id="newsList" style="display: none">
+                <!-- News items will be populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsive Design Demo Section -->
+    <section id="responsive" class="responsive-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Responsive Design Showcase</h2>
+          <p>Advanced media queries and responsive layouts in action</p>
+        </div>
+
+        <div class="responsive-demo">
+          <div class="device-selector">
+            <button class="device-btn active" data-device="desktop">
+              <i class="fas fa-desktop"></i>
+              <span>Desktop</span>
+            </button>
+            <button class="device-btn" data-device="tablet">
+              <i class="fas fa-tablet-alt"></i>
+              <span>Tablet</span>
+            </button>
+            <button class="device-btn" data-device="mobile">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobile</span>
+            </button>
+          </div>
+
+          <div class="device-preview" id="devicePreview">
+            <div class="preview-frame desktop-frame">
+              <div class="demo-layout">
+                <div class="demo-header">
+                  <div class="demo-logo">Logo</div>
+                  <div class="demo-nav">
+                    <span>Home</span>
+                    <span>About</span>
+                    <span>Services</span>
+                    <span>Contact</span>
+                  </div>
+                </div>
+                <div class="demo-content">
+                  <div class="demo-sidebar">
+                    <div class="sidebar-item">Navigation</div>
+                    <div class="sidebar-item">Categories</div>
+                    <div class="sidebar-item">Recent</div>
+                  </div>
+                  <div class="demo-main">
+                    <div class="content-grid">
+                      <div class="grid-item">Card 1</div>
+                      <div class="grid-item">Card 2</div>
+                      <div class="grid-item">Card 3</div>
+                      <div class="grid-item">Card 4</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-footer">Footer Content</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="responsive-info">
+            <div class="breakpoint-info">
+              <h4>Current Breakpoint</h4>
+              <span class="breakpoint-name" id="breakpointName"
+                >Desktop (1200px+)</span
+              >
+            </div>
+            <div class="features-list">
+              <h4>Responsive Features</h4>
+              <ul id="featuresList">
+                <li>Flexible grid layouts</li>
+                <li>Adaptive navigation</li>
+                <li>Scalable typography</li>
+                <li>Touch-friendly interactions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <i class="fas fa-rocket"></i>
+            <span>Advanced Hub</span>
+          </div>
+          <div class="footer-description">
+            <p>
+              Advanced web development showcase featuring interactive components
+              and modern technologies.
+            </p>
+          </div>
+          <div class="footer-social">
+            <a href="https://github.com/Santanu-bat" target="_blank"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/santanu-debnath-a96250361/"
+              target="_blank"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+            <a href="https://x.com/ITZITACHI6_66" target="_blank"
+              ><img src="image/5969020.png" alt="X" class="x-logo"
+            /></a>
+            <a href="https://www.instagram.com/chapter_9.12" target="_blank"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Advanced Interactive Hub. Showcasing cutting-edge web
+            development technologies and best practices.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" title="Back to Top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- 
+      SECURITY NOTE: API keys have been removed from client-side code for security.
+      In production, use server-side proxy endpoints to handle API requests securely.
+      Current implementation uses fallback data to demonstrate functionality.
+    -->
+    <script src="script.js"></script>
+  </body>
+</html>

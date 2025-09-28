@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Premium Electronics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+    <link rel="stylesheet" href="advanced-interactive.css">
+    <link rel="stylesheet" href="gamification.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TechStore">
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=180&h=180&fit=crop&crop=center">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="msapplication-TileImage" content="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=144&h=144&fit=crop&crop=center">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <p>Loading TechStore...</p>
+        </div>
+    </div>
+
+    <!-- Onboarding Flow -->
+    <div id="onboarding-overlay" class="onboarding-overlay">
+        <div class="onboarding-container">
+            <div class="onboarding-content">
+                <!-- Step 1: Welcome -->
+                <div class="onboarding-step active" data-step="1">
+                    <div class="onboarding-header">
+                        <h1>Welcome to TechStore!</h1>
+                        <p>Your one-stop shop for premium electronics.</p>
+                    </div>
+                    <div class="onboarding-progress">
+                        <span class="step-indicator">step 1 of 5</span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn-skip" onclick="skipOnboarding()">Skip</button>
+                        <button class="btn-next" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Products -->
+                <div class="onboarding-step" data-step="2">
+                    <div class="onboarding-header">
+                        <h1>Discover Amazing Products</h1>
+                        <p>Browse through our curated collection of premium electronics and gadgets.</p>
+                    </div>
+                    <div class="onboarding-progress">
+                        <span class="step-indicator">step 2 of 5</span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn-skip" onclick="skipOnboarding()">Skip</button>
+                        <button class="btn-next" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Features -->
+                <div class="onboarding-step" data-step="3">
+                    <div class="onboarding-header">
+                        <h1>Enjoy Great Features</h1>
+                        <p>Free shipping, secure payments, 24/7 support, and easy returns.</p>
+                    </div>
+                    <div class="onboarding-progress">
+                        <span class="step-indicator">step 3 of 5</span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn-skip" onclick="skipOnboarding()">Skip</button>
+                        <button class="btn-next" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Account -->
+                <div class="onboarding-step" data-step="4">
+                    <div class="onboarding-header">
+                        <h1>Create Your Account</h1>
+                        <p>Sign up to save your favorites, track orders, and get exclusive deals.</p>
+                    </div>
+                    <div class="onboarding-progress">
+                        <span class="step-indicator">step 4 of 5</span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn-skip" onclick="skipOnboarding()">Skip</button>
+                        <button class="btn-next" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Ready -->
+                <div class="onboarding-step" data-step="5">
+                    <div class="onboarding-header">
+                        <h1>You're All Set!</h1>
+                        <p>Start exploring and shopping for the latest tech products.</p>
+                    </div>
+                    <div class="onboarding-progress">
+                        <span class="step-indicator">step 5 of 5</span>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button class="btn-next btn-primary" onclick="completeOnboarding()">Get Started</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-bolt"></i>
+                <span>TechStore</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="cart-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Premium Electronics</span>
+                    <br>For Modern Life
+                </h1>
+                <p class="hero-description">
+                    Discover cutting-edge technology with our curated collection of premium electronics. 
+                    From smartphones to smart homes, we've got everything you need.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">
+                        Shop Now <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-play"></i> Watch Demo
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=300&fit=crop&crop=center" alt="Premium Smartphone" loading="lazy">
+                    <div class="card-overlay">
+                        <h3>iPhone 15 Pro</h3>
+                        <p>$999</p>
+                    </div>
+                </div>
+                <div class="floating-card delay-1">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop&crop=center" alt="Premium Headphones" loading="lazy">
+                    <div class="card-overlay">
+                        <h3>AirPods Pro</h3>
+                        <p>$249</p>
+                    </div>
+                </div>
+                <div class="floating-card delay-2">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop&crop=center" alt="Premium Laptop" loading="lazy">
+                    <div class="card-overlay">
+                        <h3>MacBook Pro</h3>
+                        <p>$1999</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>Free shipping on orders over $100</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure payment processing</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free returns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Discover our most popular items</p>
+            </div>
+
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="smartphones">Smartphones</button>
+                <button class="filter-btn" data-filter="laptops">Laptops</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+
+            <div class="load-more-container">
+                <button class="btn btn-outline" id="load-more">
+                    Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About TechStore</h2>
+                    <p>
+                        We're passionate about bringing you the latest and greatest in technology. 
+                        Our carefully curated selection ensures you get premium quality products 
+                        that enhance your digital lifestyle.
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3 class="stat-number" data-target="50000">0</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat">
+                            <h3 class="stat-number" data-target="1000">0</h3>
+                            <p>Products</p>
+                        </div>
+                        <div class="stat">
+                            <h3 class="stat-number" data-target="99">0</h3>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop&crop=center" alt="About Us" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Tech Street, Digital City, TC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@techstore.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real reviews from real customers</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Amazing quality products and exceptional customer service. My iPhone 15 Pro arrived perfectly packaged and works flawlessly!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="John Smith">
+                        <div class="author-info">
+                            <h4>John Smith</h4>
+                            <p>Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Fast shipping, great prices, and the MacBook Pro I ordered exceeded my expectations. Will definitely shop here again!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=60&h=60&fit=crop&crop=face" alt="Sarah Johnson">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The customer support team helped me choose the perfect laptop for my needs. Professional and knowledgeable staff!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Mike Davis">
+                        <div class="author-info">
+                            <h4>Mike Davis</h4>
+                            <p>Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest Tech News</h2>
+                <p class="section-subtitle">Stay updated with the latest technology trends</p>
+            </div>
+            
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=250&fit=crop&crop=center" alt="AI Technology in Consumer Electronics" loading="lazy">
+                        <div class="blog-category">AI & Tech</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">December 15, 2024</span>
+                            <span class="blog-author">By Tech Team</span>
+                        </div>
+                        <h3 class="blog-title">The Future of Artificial Intelligence in Consumer Electronics</h3>
+                        <p class="blog-excerpt">Discover how AI is revolutionizing the way we interact with our devices and what to expect in the coming years.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=400&h=250&fit=crop&crop=center" alt="5G Technology" loading="lazy">
+                        <div class="blog-category">Mobile</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">December 12, 2024</span>
+                            <span class="blog-author">By Mobile Expert</span>
+                        </div>
+                        <h3 class="blog-title">5G Revolution: How It's Changing Mobile Experience</h3>
+                        <p class="blog-excerpt">Explore the impact of 5G technology on smartphones and how it's transforming mobile connectivity worldwide.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop&crop=center" alt="Sustainable Technology and Green Innovation" loading="lazy">
+                        <div class="blog-category">Sustainability</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">December 10, 2024</span>
+                            <span class="blog-author">By Green Tech</span>
+                        </div>
+                        <h3 class="blog-title">Sustainable Technology: Building a Greener Future</h3>
+                        <p class="blog-excerpt">Learn about eco-friendly innovations in electronics and how companies are reducing their environmental impact.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is your return policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day hassle-free return policy. Items must be in original condition with all accessories and packaging. Simply contact our customer service team to initiate a return.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you offer international shipping?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by location. Free shipping is available for orders over $100 within the continental US.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Are your products covered by warranty?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>All our products come with manufacturer warranty. Additionally, we offer extended warranty options for most items. Warranty terms vary by product and manufacturer.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I track my order?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Once your order ships, you'll receive a tracking number via email. You can use this number to track your package on our website or the carrier's website.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, Google Pay, and bank transfers. All payments are processed securely.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trusted Brands</h2>
+                <p class="section-subtitle">We partner with the world's leading technology brands</p>
+            </div>
+            
+            <div class="brands-grid">
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1621768216002-5ac171876625?w=120&h=60&fit=crop&crop=center" alt="Apple" loading="lazy">
+                </div>
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=120&h=60&fit=crop&crop=center" alt="Samsung" loading="lazy">
+                </div>
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=120&h=60&fit=crop&crop=center" alt="Google" loading="lazy">
+                </div>
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=120&h=60&fit=crop&crop=center" alt="Dell" loading="lazy">
+                </div>
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=120&h=60&fit=crop&crop=center" alt="Microsoft" loading="lazy">
+                </div>
+                <div class="brand-item">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=120&h=60&fit=crop&crop=center" alt="Sony" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay Updated with TechStore</h2>
+                    <p>Get the latest product launches, exclusive deals, and tech news delivered to your inbox.</p>
+                </div>
+                <form class="newsletter-signup">
+                    <div class="newsletter-input-group">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            Subscribe <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>TechStore</span>
+                    </div>
+                    <p>Your trusted partner for premium electronics and cutting-edge technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Laptops</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Smart Home</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on new products and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="modal-close" id="cart-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total">0.00</span></strong>
+                </div>
+                <button class="btn btn-primary" id="checkout-btn">
+                    Checkout <i class="fas fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="enhanced-script-clean.js"></script>
+</body>
+</html>

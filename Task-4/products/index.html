@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EliteStore - Premium Product Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-canvas">
+    <div class="bg-gradient"></div>
+    <div class="bg-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="bg-mesh"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">EliteStore</h1>
+            <span class="brand-subtitle">Premium Collection</span>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <div class="search-container">
+            <div class="search-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input type="text" placeholder="Search products..." id="searchInput">
+              <button class="search-clear" id="searchClear">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" title="Grid View">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </button>
+            <button class="view-btn" data-view="list" title="List View">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          
+          <button class="cart-btn" id="cartBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h2 class="hero-title">Discover Premium Products</h2>
+            <p class="hero-description">
+              Explore our curated collection of high-quality products with advanced filtering, 
+              sorting, and an immersive shopping experience.
+            </p>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number" id="totalProducts">0</span>
+                <span class="stat-label">Products</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="totalCategories">0</span>
+                <span class="stat-label">Categories</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="avgRating">0</span>
+                <span class="stat-label">Avg Rating</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="card-glow"></div>
+              <div class="card-content">
+                <div class="card-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <h3>Premium Quality</h3>
+                <p>Handpicked products with exceptional ratings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters & Controls -->
+      <section class="filters-section">
+        <!-- Filters Header -->
+        <div class="filters-header">
+          <div class="filters-title-area">
+            <div class="filters-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 21v-7"/>
+                <path d="M4 10V3"/>
+                <path d="M12 21v-9"/>
+                <path d="M12 8V3"/>
+                <path d="M20 21v-5"/>
+                <path d="M20 12V3"/>
+                <circle cx="4" cy="14" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="20" cy="16" r="2"/>
+              </svg>
+            </div>
+            <div class="filters-text">
+              <h2 class="filters-title">Filters & Sorting</h2>
+              <p class="filters-subtitle">Refine your search to find exactly what you need</p>
+            </div>
+          </div>
+          
+          <div class="filters-actions">
+            <div class="active-filters" id="activeFilters">
+              <!-- Active filter chips will be populated here -->
+            </div>
+            <button class="reset-all-btn" id="resetAllFilters">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Reset All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters Content -->
+        <div class="filters-content">
+          <!-- Quick Filters -->
+          <div class="quick-filters">
+            <h3 class="section-title">Quick Filters</h3>
+            <div class="quick-filter-chips">
+              <button class="quick-chip active" data-filter="all">
+                <span>All Products</span>
+                <span class="chip-count" id="allCount">0</span>
+              </button>
+              <button class="quick-chip" data-filter="featured">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                </svg>
+                <span>Featured</span>
+              </button>
+              <button class="quick-chip" data-filter="new">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                <span>New Arrivals</span>
+              </button>
+              <button class="quick-chip" data-filter="sale">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"/>
+                  <circle cx="20" cy="21" r="1"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span>On Sale</span>
+              </button>
+              <button class="quick-chip" data-filter="high-rated">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>Top Rated</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Filters Grid -->
+          <div class="filters-grid">
+            <!-- Category Filter -->
+            <div class="filter-card">
+              <div class="filter-header">
+                <div class="filter-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9,22 9,12 15,12 15,22"/>
+                  </svg>
+                </div>
+                <div class="filter-info">
+                  <h4 class="filter-title">Category</h4>
+                  <p class="filter-desc">Filter by product category</p>
+                </div>
+              </div>
+              
+              <div class="filter-body">
+                <div class="custom-select" id="categorySelect">
+                  <div class="select-trigger">
+                    <span class="select-value">All Categories</span>
+                    <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6,9 12,15 18,9"/>
+                    </svg>
+                  </div>
+                  <div class="select-dropdown">
+                    <div class="select-search">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                      </svg>
+                      <input type="text" placeholder="Search categories..." id="categorySearch">
+                    </div>
+                    <div class="select-options" id="categoryOptions">
+                      <div class="select-option active" data-value="all">
+                        <span class="option-text">All Categories</span>
+                        <span class="option-count">0</span>
+                      </div>
+                      <!-- Categories will be populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-card">
+              <div class="filter-header">
+                <div class="filter-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+                <div class="filter-info">
+                  <h4 class="filter-title">Price Range</h4>
+                  <p class="filter-desc">Set your budget range</p>
+                </div>
+              </div>
+              
+              <div class="filter-body">
+                <div class="price-filter">
+                  <div class="price-inputs-row">
+                    <div class="price-input-group">
+                      <label>Min Price</label>
+                      <div class="price-input-wrapper">
+                        <span class="currency">$</span>
+                        <input type="number" id="minPriceInput" placeholder="0" min="0" max="2000">
+                      </div>
+                    </div>
+                    <div class="price-separator">to</div>
+                    <div class="price-input-group">
+                      <label>Max Price</label>
+                      <div class="price-input-wrapper">
+                        <span class="currency">$</span>
+                        <input type="number" id="maxPriceInput" placeholder="2000" min="0" max="2000">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="price-slider-container">
+                    <div class="dual-range-slider">
+                      <input type="range" id="minRange" min="0" max="2000" value="0" step="10" class="range-min">
+                      <input type="range" id="maxRange" min="0" max="2000" value="2000" step="10" class="range-max">
+                      <div class="slider-track">
+                        <div class="slider-range" id="sliderRange"></div>
+                      </div>
+                    </div>
+                    <div class="price-labels">
+                      <span class="price-label">$0</span>
+                      <span class="price-label">$2000</span>
+                    </div>
+                  </div>
+                  
+                  <div class="price-presets">
+                    <button class="preset-btn" data-min="0" data-max="50">Under $50</button>
+                    <button class="preset-btn" data-min="50" data-max="200">$50 - $200</button>
+                    <button class="preset-btn" data-min="200" data-max="500">$200 - $500</button>
+                    <button class="preset-btn" data-min="500" data-max="2000">$500+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rating Filter -->
+            <div class="filter-card">
+              <div class="filter-header">
+                <div class="filter-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                  </svg>
+                </div>
+                <div class="filter-info">
+                  <h4 class="filter-title">Customer Rating</h4>
+                  <p class="filter-desc">Filter by minimum rating</p>
+                </div>
+              </div>
+              
+              <div class="filter-body">
+                <div class="rating-filter">
+                  <div class="rating-options">
+                    <label class="rating-option active">
+                      <input type="radio" name="rating" value="0" checked>
+                      <div class="rating-content">
+                        <div class="rating-stars">
+                          <span class="star-text">All Ratings</span>
+                        </div>
+                        <div class="rating-count" data-rating="0">0 products</div>
+                      </div>
+                    </label>
+                    
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="4">
+                      <div class="rating-content">
+                        <div class="rating-stars">
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star">★</span>
+                          <span class="rating-text">4+ Stars</span>
+                        </div>
+                        <div class="rating-count" data-rating="4">0 products</div>
+                      </div>
+                    </label>
+                    
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="4.5">
+                      <div class="rating-content">
+                        <div class="rating-stars">
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="rating-text">4.5+ Stars</span>
+                        </div>
+                        <div class="rating-count" data-rating="4.5">0 products</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="filter-card">
+              <div class="filter-header">
+                <div class="filter-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18"/>
+                    <path d="M7 12h10"/>
+                    <path d="M10 18h4"/>
+                  </svg>
+                </div>
+                <div class="filter-info">
+                  <h4 class="filter-title">Sort By</h4>
+                  <p class="filter-desc">Order products by preference</p>
+                </div>
+              </div>
+              
+              <div class="filter-body">
+                <div class="sort-options">
+                  <label class="sort-option active">
+                    <input type="radio" name="sort" value="featured" checked>
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                      </svg>
+                      <span>Featured</span>
+                    </div>
+                  </label>
+                  
+                  <label class="sort-option">
+                    <input type="radio" name="sort" value="price-low">
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 13l3 3 7-7"/>
+                        <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.61 1.98"/>
+                      </svg>
+                      <span>Price: Low to High</span>
+                    </div>
+                  </label>
+                  
+                  <label class="sort-option">
+                    <input type="radio" name="sort" value="price-high">
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 11l3-3 7 7"/>
+                        <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.61 1.98"/>
+                      </svg>
+                      <span>Price: High to Low</span>
+                    </div>
+                  </label>
+                  
+                  <label class="sort-option">
+                    <input type="radio" name="sort" value="rating">
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                      </svg>
+                      <span>Highest Rated</span>
+                    </div>
+                  </label>
+                  
+                  <label class="sort-option">
+                    <input type="radio" name="sort" value="name">
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h7"/>
+                      </svg>
+                      <span>Name A-Z</span>
+                    </div>
+                  </label>
+                  
+                  <label class="sort-option">
+                    <input type="radio" name="sort" value="newest">
+                    <div class="sort-content">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                      </svg>
+                      <span>Newest First</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="products-section">
+        <div class="products-header">
+          <div class="products-info">
+            <h3 class="products-title">Products</h3>
+            <span class="products-count" id="productsCount">Loading...</span>
+          </div>
+          <div class="products-actions">
+            <button class="bulk-action" id="addAllToCart" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              Add All to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+          </div>
+          <p>Loading premium products...</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container" id="productsContainer">
+          <div class="products-grid" id="productsGrid">
+            <!-- Products will be populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+          <h3>No products found</h3>
+          <p>Try adjusting your filters or search terms to find what you're looking for.</p>
+          <button class="btn btn-primary" onclick="window.productStore.resetAllFilters()">
+            Clear All Filters
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Product Details</h3>
+        <button class="modal-close" id="closeModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Product details will be populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button class="cart-close" id="closeCart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-content" id="cartContent">
+      <div class="cart-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total">
+        <span>Total: <strong id="cartTotal">$0.00</strong></span>
+      </div>
+      <button class="btn btn-primary checkout-btn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"/>
+        </svg>
+        Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="notifications" id="notifications"></div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5,12 12,5 19,12"/>
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

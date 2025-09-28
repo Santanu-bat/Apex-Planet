@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Bit Web Development Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">8-BIT WEB DEV</h1>
+            <nav class="nav">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#skills" class="nav-link">SKILLS</a>
+                <a href="#contact" class="nav-link">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">WELCOME TO THE FUTURE</h2>
+                    <p class="hero-subtitle">Experience the power of modern web development with retro aesthetics</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="alertBtn">CLICK ME!</button>
+                        <button class="btn btn-secondary btn-theme" id="colorBtn">
+                            <span class="theme-text">CHANGE THEME</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="pixel-art">
+                        <div class="pixel-row">
+                            <div class="pixel"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel"></div>
+                        </div>
+                        <div class="pixel-row">
+                            <div class="pixel active"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel active"></div>
+                        </div>
+                        <div class="pixel-row">
+                            <div class="pixel active"></div>
+                            <div class="pixel"></div>
+                            <div class="pixel"></div>
+                            <div class="pixel active"></div>
+                        </div>
+                        <div class="pixel-row">
+                            <div class="pixel"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel active"></div>
+                            <div class="pixel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">ABOUT THIS PROJECT</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 class="card-title">HTML STRUCTURE</h3>
+                        <p class="card-text">Built with semantic HTML5 elements including headers, sections, and navigation for proper document structure.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">CSS STYLING</h3>
+                        <p class="card-text">Advanced CSS with Grid, Flexbox, animations, and responsive design principles for stunning visuals.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">JAVASCRIPT MAGIC</h3>
+                        <p class="card-text">Interactive elements powered by vanilla JavaScript for dynamic user experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">TECH STACK</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-icon">HTML</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">CSS</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">JS</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-header">
+                    <h2 class="section-title">GET IN TOUCH</h2>
+                    <div class="contact-subtitle">
+                        <span class="typing-text" id="typingText"></span>
+                        <span class="cursor">|</span>
+                    </div>
+                </div>
+
+                <div class="contact-main">
+                    <!-- Left Side - Interactive Contact Hub -->
+                    <div class="contact-hub">
+                        <div class="hub-header">
+                            <div class="terminal-bar">
+                                <div class="terminal-buttons">
+                                    <span class="terminal-btn close"></span>
+                                    <span class="terminal-btn minimize"></span>
+                                    <span class="terminal-btn maximize"></span>
+                                </div>
+                                <div class="terminal-title">CONTACT_TERMINAL.EXE</div>
+                            </div>
+                        </div>
+                        
+                        <div class="hub-content">
+                            <div class="contact-methods">
+                                <div class="method-card email-card" data-method="email">
+                                    <div class="method-icon">
+                                        <div class="icon-pixel-art email-icon"></div>
+                                    </div>
+                                    <div class="method-info">
+                                        <h3 class="method-title">EMAIL</h3>
+                                        <p class="method-desc">Direct communication</p>
+                                        <div class="method-status online">ONLINE</div>
+                                    </div>
+                                    <div class="method-action">
+                                        <button class="action-btn" data-action="email">CONNECT</button>
+                                    </div>
+                                </div>
+
+                                <div class="method-card github-card" data-method="github">
+                                    <div class="method-icon">
+                                        <div class="icon-pixel-art github-icon"></div>
+                                    </div>
+                                    <div class="method-info">
+                                        <h3 class="method-title">GITHUB</h3>
+                                        <p class="method-desc">Code repositories</p>
+                                        <div class="method-status active">ACTIVE</div>
+                                    </div>
+                                    <div class="method-action">
+                                        <button class="action-btn" data-action="github">EXPLORE</button>
+                                    </div>
+                                </div>
+
+                                <div class="method-card linkedin-card" data-method="linkedin">
+                                    <div class="method-icon">
+                                        <div class="icon-pixel-art linkedin-icon"></div>
+                                    </div>
+                                    <div class="method-info">
+                                        <h3 class="method-title">LINKEDIN</h3>
+                                        <p class="method-desc">Professional network</p>
+                                        <div class="method-status verified">VERIFIED</div>
+                                    </div>
+                                    <div class="method-action">
+                                        <button class="action-btn" data-action="linkedin">NETWORK</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quick-stats">
+                                <div class="stat-display">
+                                    <div class="stat-row">
+                                        <span class="stat-label">RESPONSE_TIME:</span>
+                                        <span class="stat-value" id="responseTime">< 24H</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">AVAILABILITY:</span>
+                                        <span class="stat-value online-indicator">ONLINE</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">TIMEZONE:</span>
+                                        <span class="stat-value" id="timezone">UTC+5:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Advanced Contact Form -->
+                    <div class="contact-form-section">
+                        <div class="form-header">
+                            <h3 class="form-title">SEND MESSAGE</h3>
+                            <div class="form-status">
+                                <div class="status-indicator" id="formStatus">READY</div>
+                            </div>
+                        </div>
+
+                        <form class="advanced-contact-form" id="advancedContactForm">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <div class="input-wrapper">
+                                        <input type="text" id="senderName" name="name" required>
+                                        <label for="senderName">NAME</label>
+                                        <div class="input-border"></div>
+                                        <div class="input-focus-effect"></div>
+                                    </div>
+                                    <div class="validation-feedback" id="nameValidation"></div>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-wrapper">
+                                        <input type="email" id="senderEmail" name="email" required>
+                                        <label for="senderEmail">EMAIL</label>
+                                        <div class="input-border"></div>
+                                        <div class="input-focus-effect"></div>
+                                    </div>
+                                    <div class="validation-feedback" id="emailValidation"></div>
+                                </div>
+
+                                <div class="input-group full-width">
+                                    <div class="input-wrapper">
+                                        <select id="messageType" name="type" required>
+                                            <option value="">SELECT TYPE</option>
+                                            <option value="project">PROJECT INQUIRY</option>
+                                            <option value="collaboration">COLLABORATION</option>
+                                            <option value="job">JOB OPPORTUNITY</option>
+                                            <option value="general">GENERAL QUESTION</option>
+                                            <option value="feedback">FEEDBACK</option>
+                                        </select>
+                                        <label for="messageType">MESSAGE TYPE</label>
+                                        <div class="input-border"></div>
+                                    </div>
+                                </div>
+
+                                <div class="input-group full-width">
+                                    <div class="input-wrapper">
+                                        <textarea id="messageContent" name="message" rows="6" required></textarea>
+                                        <label for="messageContent">MESSAGE</label>
+                                        <div class="input-border"></div>
+                                        <div class="char-counter">
+                                            <span id="charCount">0</span>/500
+                                        </div>
+                                    </div>
+                                    <div class="validation-feedback" id="messageValidation"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="clearForm">
+                                    <span class="btn-icon">🗑️</span>
+                                    <span class="btn-text">CLEAR</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary submit-btn" id="submitMessage">
+                                    <span class="btn-icon">🚀</span>
+                                    <span class="btn-text">SEND MESSAGE</span>
+                                    <span class="btn-loading">
+                                        <div class="loading-spinner"></div>
+                                        SENDING...
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="form-footer">
+                            <div class="security-badge">
+                                <span class="badge-icon">🔒</span>
+                                <span class="badge-text">SECURE & ENCRYPTED</span>
+                            </div>
+                            <div class="response-promise">
+                                <span class="promise-icon">⚡</span>
+                                <span class="promise-text">QUICK RESPONSE GUARANTEED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section - Interactive Stats Dashboard -->
+                <div class="contact-dashboard">
+                    <div class="dashboard-header">
+                        <h4 class="dashboard-title">DEVELOPER STATS</h4>
+                        <div class="dashboard-controls">
+                            <button class="control-btn" id="refreshStats">↻</button>
+                            <button class="control-btn" id="toggleView">⊞</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card projects-card">
+                            <div class="stat-icon">📁</div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-count="50">0</div>
+                                <div class="stat-label">PROJECTS</div>
+                                <div class="stat-trend">+12 THIS MONTH</div>
+                            </div>
+                            <div class="stat-graph">
+                                <div class="graph-bar" style="height: 60%"></div>
+                                <div class="graph-bar" style="height: 80%"></div>
+                                <div class="graph-bar" style="height: 45%"></div>
+                                <div class="graph-bar" style="height: 90%"></div>
+                                <div class="graph-bar" style="height: 75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card commits-card">
+                            <div class="stat-icon">💾</div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-count="1247">0</div>
+                                <div class="stat-label">COMMITS</div>
+                                <div class="stat-trend">+89 THIS WEEK</div>
+                            </div>
+                            <div class="stat-graph">
+                                <div class="graph-bar" style="height: 70%"></div>
+                                <div class="graph-bar" style="height: 55%"></div>
+                                <div class="graph-bar" style="height: 85%"></div>
+                                <div class="graph-bar" style="height: 40%"></div>
+                                <div class="graph-bar" style="height: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card experience-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <div class="stat-number" data-count="3">0</div>
+                                <div class="stat-label">YEARS EXP</div>
+                                <div class="stat-trend">GROWING DAILY</div>
+                            </div>
+                            <div class="stat-graph">
+                                <div class="graph-bar" style="height: 30%"></div>
+                                <div class="graph-bar" style="height: 50%"></div>
+                                <div class="graph-bar" style="height: 70%"></div>
+                                <div class="graph-bar" style="height: 85%"></div>
+                                <div class="graph-bar" style="height: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card availability-card">
+                            <div class="stat-icon">🌐</div>
+                            <div class="stat-content">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">AVAILABLE</div>
+                                <div class="stat-trend">ALWAYS ONLINE</div>
+                            </div>
+                            <div class="availability-indicator">
+                                <div class="pulse-ring"></div>
+                                <div class="pulse-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Innovation Section -->
+        <section id="innovations" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">INNOVATIONS & FEATURES</h2>
+                <div class="innovations-grid">
+                    <div class="innovation-card" data-tilt>
+                        <div class="innovation-icon">🎨</div>
+                        <h3 class="innovation-title">DYNAMIC THEMES</h3>
+                        <p class="innovation-desc">Multiple color schemes with smooth transitions and visual effects</p>
+                        <div class="innovation-demo">
+                            <div class="theme-preview theme-green"></div>
+                            <div class="theme-preview theme-blue"></div>
+                            <div class="theme-preview theme-purple"></div>
+                            <div class="theme-preview theme-red"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="innovation-card" data-tilt>
+                        <div class="innovation-icon">⚡</div>
+                        <h3 class="innovation-title">INTERACTIVE ELEMENTS</h3>
+                        <p class="innovation-desc">Hover effects, animations, and responsive feedback systems</p>
+                        <div class="innovation-demo">
+                            <button class="demo-btn" id="demoBtn">TRY ME!</button>
+                        </div>
+                    </div>
+                    
+                    <div class="innovation-card" data-tilt>
+                        <div class="innovation-icon">🎮</div>
+                        <h3 class="innovation-title">EASTER EGGS</h3>
+                        <p class="innovation-desc">Hidden features and keyboard shortcuts for enhanced UX</p>
+                        <div class="innovation-demo">
+                            <div class="keyboard-hint">Press 'T' for themes, 'A' for alerts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="innovation-card" data-tilt>
+                        <div class="innovation-icon">📱</div>
+                        <h3 class="innovation-title">RESPONSIVE DESIGN</h3>
+                        <p class="innovation-desc">Optimized for all devices with fluid layouts and scaling</p>
+                        <div class="innovation-demo">
+                            <div class="device-preview">
+                                <div class="device desktop"></div>
+                                <div class="device tablet"></div>
+                                <div class="device mobile"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 8-Bit Web Development. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

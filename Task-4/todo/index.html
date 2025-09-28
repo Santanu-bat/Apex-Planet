@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Ultra Dark To-Do & Notes App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-canvas">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.23"/>
+            </svg>
+          </div>
+          <h1 class="brand-title">TaskFlow</h1>
+          <span class="brand-subtitle">Ultra Productivity</span>
+        </div>
+        
+        <div class="header-actions">
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="tasks" aria-label="Tasks view">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.23"/>
+              </svg>
+              Tasks
+            </button>
+            <button class="view-btn" data-view="notes" aria-label="Notes view">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10,9 9,9 8,9"/>
+              </svg>
+              Notes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Stats Dashboard -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" id="completedCount">0</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" id="pendingCount">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" id="notesCount">0</div>
+              <div class="stat-label">Notes</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" id="streakCount">0</div>
+              <div class="stat-label">Day Streak</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section class="tasks-section" id="tasksSection">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.23"/>
+            </svg>
+            Tasks
+          </h2>
+          
+          <div class="section-actions">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input type="text" placeholder="Search tasks..." id="taskSearch">
+            </div>
+            
+            <div class="filter-dropdown">
+              <button class="filter-btn" id="taskFilter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/>
+                </svg>
+                All Tasks
+              </button>
+              <div class="filter-menu" id="taskFilterMenu">
+                <button class="filter-option active" data-filter="all">All Tasks</button>
+                <button class="filter-option" data-filter="pending">Pending</button>
+                <button class="filter-option" data-filter="completed">Completed</button>
+                <button class="filter-option" data-filter="high">High Priority</button>
+                <button class="filter-option" data-filter="medium">Medium Priority</button>
+                <button class="filter-option" data-filter="low">Low Priority</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-container">
+          <form class="add-task-form" id="addTaskForm">
+            <div class="task-input-group">
+              <input type="text" placeholder="What needs to be done?" id="taskInput" required>
+              <div class="task-options">
+                <select id="taskPriority" class="priority-select">
+                  <option value="low">Low Priority</option>
+                  <option value="medium" selected>Medium Priority</option>
+                  <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="taskDueDate" class="due-date-input">
+                <button type="submit" class="add-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  Add Task
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-container">
+          <div class="tasks-list" id="tasksList">
+            <!-- Tasks will be dynamically inserted here -->
+          </div>
+          
+          <div class="empty-state" id="tasksEmptyState">
+            <div class="empty-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.23"/>
+              </svg>
+            </div>
+            <h3>No tasks yet</h3>
+            <p>Create your first task to get started with your productivity journey!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes Section -->
+      <section class="notes-section hidden" id="notesSection">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10,9 9,9 8,9"/>
+            </svg>
+            Notes
+          </h2>
+          
+          <div class="section-actions">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input type="text" placeholder="Search notes..." id="noteSearch">
+            </div>
+            
+            <button class="add-note-btn" id="addNoteBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              New Note
+            </button>
+          </div>
+        </div>
+
+        <!-- Notes Grid -->
+        <div class="notes-container">
+          <div class="notes-grid" id="notesGrid">
+            <!-- Notes will be dynamically inserted here -->
+          </div>
+          
+          <div class="empty-state" id="notesEmptyState">
+            <div class="empty-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10,9 9,9 8,9"/>
+              </svg>
+            </div>
+            <h3>No notes yet</h3>
+            <p>Create your first note to capture your thoughts and ideas!</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Note Modal -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="noteModalTitle">New Note</h3>
+        <button class="modal-close" id="closeNoteModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="noteForm">
+          <div class="form-group">
+            <input type="text" placeholder="Note title..." id="noteTitle" required>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Write your note here..." id="noteContent" rows="10" required></textarea>
+          </div>
+          <div class="form-group">
+            <div class="note-tags">
+              <input type="text" placeholder="Add tags (comma separated)" id="noteTags">
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancelNote">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveNote">Save Note</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div class="notifications" id="notifications"></div>
+
+  <!-- Keyboard Shortcuts Help -->
+  <div class="shortcuts-help" id="shortcutsHelp">
+    <div class="shortcuts-content">
+      <h3>Keyboard Shortcuts</h3>
+      <div class="shortcuts-list">
+        <div class="shortcut">
+          <kbd>Ctrl</kbd> + <kbd>N</kbd>
+          <span>New Task/Note</span>
+        </div>
+        <div class="shortcut">
+          <kbd>Ctrl</kbd> + <kbd>F</kbd>
+          <span>Search</span>
+        </div>
+        <div class="shortcut">
+          <kbd>Tab</kbd>
+          <span>Switch Views</span>
+        </div>
+        <div class="shortcut">
+          <kbd>Esc</kbd>
+          <span>Close Modal</span>
+        </div>
+        <div class="shortcut">
+          <kbd>?</kbd>
+          <span>Show/Hide Shortcuts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

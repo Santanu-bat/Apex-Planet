@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apex Studio | Ultra-Responsive Dark UI</title>
+  <meta name="description" content="Hub for Portfolio, To-Do, and Product Listing apps. Dark theme, responsive, animated UI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #0b0f17;
+      --bg-1: #0f1523;
+      --bg-2: #0b1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.12);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #5b9dff;   /* blue */
+      --accent2: #b05cff;  /* purple */
+      --accent3: #00e5a8;  /* teal */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 0% -20%, #1b2a4a22 0%, transparent 60%),
+                  radial-gradient(1200px 800px at 100% 120%, #2a1b4a22 0%, transparent 60%),
+                  linear-gradient(180deg, var(--bg-0), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    /* Ambient animated blobs */
+    .bg-blob { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .bg-blob::before, .bg-blob::after {
+      content: ""; position: absolute; width: 60vmin; height: 60vmin; filter: blur(60px); opacity: 0.25;
+      background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%);
+      border-radius: 50%; animation: float1 26s ease-in-out infinite;
+    }
+    .bg-blob::after {
+      left: auto; right: -10vmin; top: 30vh; background: radial-gradient(circle at 70% 70%, var(--accent2), transparent 60%);
+      animation: float2 32s ease-in-out infinite;
+    }
+    @keyframes float1 { 0%{ transform: translate(-10vmin, -5vmin);} 50%{ transform: translate(10vmin, 5vmin);} 100%{ transform: translate(-10vmin, -5vmin);} }
+    @keyframes float2 { 0%{ transform: translate(5vmin, -8vmin);} 50%{ transform: translate(-8vmin, 6vmin);} 100%{ transform: translate(5vmin, -8vmin);} }
+
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,14,24,0.8), rgba(10,14,24,0.4));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1200px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand .logo {
+      width: 40px; height: 40px; border-radius: 14px; position: relative; overflow: visible;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 30px rgba(91,157,255,0.35);
+      display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    
+    .brand .logo::before {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      background: linear-gradient(45deg, #ffffff, #e0e7ff);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      animation: logoFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+      transform-origin: center center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    
+    .brand .logo::after {
+      content: "";
+      position: absolute;
+      width: 30px; height: 30px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(255,255,255,0.8);
+      border-right: 1.5px solid rgba(255,255,255,0.5);
+      animation: logoOrbit 6s linear infinite;
+      transform-origin: center center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    
+    .brand .logo .inner-glow {
+      position: absolute;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 65%);
+      border-radius: 14px;
+      animation: logoPulse 3s ease-in-out infinite alternate;
+      transform-origin: center center;
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+    }
+    
+    @keyframes logoFloat {
+      0% { transform: translateY(0px) rotate(0deg) scale(1) translateZ(0); }
+      25% { transform: translateY(-1px) rotate(3deg) scale(1.02) translateZ(0); }
+      50% { transform: translateY(0px) rotate(0deg) scale(1.04) translateZ(0); }
+      75% { transform: translateY(-1px) rotate(-3deg) scale(1.02) translateZ(0); }
+      100% { transform: translateY(0px) rotate(0deg) scale(1) translateZ(0); }
+    }
+    
+    @keyframes logoOrbit {
+      0% { transform: rotate(0deg) translateZ(0); }
+      100% { transform: rotate(360deg) translateZ(0); }
+    }
+    
+    @keyframes logoPulse {
+      0% { opacity: 0.2; transform: scale(0.98) translateZ(0); }
+      100% { opacity: 0.4; transform: scale(1.02) translateZ(0); }
+    }
+    .brand strong { font-weight: 800; letter-spacing: 0.3px; }
+
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links a {
+      color: var(--text); text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; opacity: 0.85;
+      transition: all .25s ease;
+    }
+    .nav-links a:hover { background: var(--panel); opacity: 1; transform: translateY(-1px); }
+
+    main { position: relative; z-index: 1; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; padding: 28px 0 10px; }
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 56px); line-height: 1.05; margin: 0 0 12px; font-weight: 800;
+      background: linear-gradient(135deg, #fff, #a5b4fc 35%, #60a5fa 60%, #34d399 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 2px 30px rgba(160, 160, 255, 0.1);
+    }
+    .hero p { color: var(--muted); margin: 0 0 18px; font-size: clamp(14px, 1.4vw, 18px); }
+
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid transparent; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0a0f18; font-weight: 800; letter-spacing: .3px;
+      text-decoration: none; box-shadow: 0 10px 30px rgba(91,157,255,.35), inset 0 1px 0 rgba(255,255,255,.2);
+      transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 34px rgba(91,157,255,.45); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: var(--border); box-shadow: none; font-weight: 700; }
+    .btn.secondary:hover { background: var(--panel); }
+
+    .hero .art { position: relative; height: 280px; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #0d1323, #0a0f1a);
+      border: 1px solid var(--border); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 10px 40px rgba(0,0,0,0.35); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(24px); opacity: .8; mix-blend-mode: screen; }
+    .orb.o1 { 
+      width: 200px; height: 200px; left: 10%; top: 15%; 
+      background: radial-gradient(circle at 40% 40%, #6ea8ff, #4f8fff 40%, transparent 70%); 
+      animation: randomFloat1 15s ease-in-out infinite; 
+    }
+    .orb.o2 { 
+      width: 280px; height: 280px; right: 5%; bottom: 10%; 
+      background: radial-gradient(circle at 60% 60%, #b883ff, #9d5fff 40%, transparent 70%); 
+      animation: randomFloat2 20s ease-in-out infinite; 
+    }
+    .orb.o3 { 
+      width: 150px; height: 150px; left: 50%; top: 45%; 
+      background: radial-gradient(circle at 50% 50%, #00e5a8, #00c794 40%, transparent 70%); 
+      animation: randomFloat3 18s ease-in-out infinite; 
+    }
+    .orb.o4 { 
+      width: 120px; height: 120px; left: 70%; top: 20%; 
+      background: radial-gradient(circle at 30% 70%, #ff6b9d, #ff4081 40%, transparent 70%); 
+      animation: randomFloat4 22s ease-in-out infinite; 
+    }
+    .orb.o5 { 
+      width: 160px; height: 160px; left: 20%; bottom: 25%; 
+      background: radial-gradient(circle at 70% 30%, #ffd93d, #ffb300 40%, transparent 70%); 
+      animation: randomFloat5 17s ease-in-out infinite; 
+    }
+    
+    @keyframes randomFloat1 { 
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(30px, -40px) rotate(90deg); }
+      50% { transform: translate(-20px, 25px) rotate(180deg); }
+      75% { transform: translate(40px, 15px) rotate(270deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+    @keyframes randomFloat2 { 
+      0% { transform: translate(0, 0) scale(1); }
+      20% { transform: translate(-35px, 30px) scale(1.1); }
+      40% { transform: translate(25px, -25px) scale(0.9); }
+      60% { transform: translate(-15px, -35px) scale(1.05); }
+      80% { transform: translate(30px, 20px) scale(0.95); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes randomFloat3 { 
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(-25px, 35px) rotate(120deg) scale(1.2); }
+      66% { transform: translate(35px, -20px) rotate(240deg) scale(0.8); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+    @keyframes randomFloat4 { 
+      0% { transform: translate(0, 0); }
+      30% { transform: translate(-40px, 25px); }
+      60% { transform: translate(20px, -30px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes randomFloat5 { 
+      0% { transform: translate(0, 0) rotate(0deg); }
+      40% { transform: translate(25px, -35px) rotate(144deg); }
+      80% { transform: translate(-30px, 20px) rotate(288deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    /* Interactive Card Styles */
+    .interactive-card {
+      width: 320px;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7, #9333ea);
+      color: #0a0f18;
+      position: relative;
+      border-radius: 2.5em;
+      padding: 2em;
+      transition: transform 0.4s ease;
+      margin: 0 auto;
+      box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3), 
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    .interactive-card .card-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5em;
+      height: 100%;
+      transition: transform 0.4s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .interactive-card .card-top, 
+    .interactive-card .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .interactive-card .card-top p, 
+    .interactive-card .card-top .card-title, 
+    .interactive-card .card-bottom p, 
+    .interactive-card .card-bottom .card-title {
+      margin: 0;
+      color: #0a0f18;
+    }
+
+    .interactive-card .card-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .interactive-card .card-top p, 
+    .interactive-card .card-bottom p {
+      font-weight: 600;
+      color: #1e1b4b;
+    }
+
+    .interactive-card .card-bottom {
+      align-items: flex-end;
+    }
+
+    .interactive-card .card-bottom svg {
+      color: #1e1b4b;
+      transition: transform 0.4s ease;
+    }
+
+    .interactive-card .card-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .interactive-card .card-image svg {
+      width: 4em;
+      height: 4em;
+      transition: transform 0.4s ease;
+      color: rgba(30, 27, 75, 0.15);
+      filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+    }
+
+    .interactive-card:hover {
+      cursor: pointer;
+      transform: scale(0.97) translateY(-5px);
+      box-shadow: 0 25px 50px rgba(139, 92, 246, 0.4), 
+                  inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .interactive-card:hover .card-content {
+      transform: scale(0.96);
+    }
+
+    .interactive-card:hover .card-image svg {
+      transform: scale(1.05) rotate(5deg);
+      color: rgba(30, 27, 75, 0.25);
+    }
+
+    .interactive-card:hover .card-bottom svg {
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .interactive-card:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(1deg); }
+      50% { transform: translateY(-5px) rotate(0deg); }
+      75% { transform: translateY(-10px) rotate(-1deg); }
+    }
+
+    /* Floating Circles Styles */
+    .floating-circles {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.7;
+      mix-blend-mode: screen;
+    }
+
+    .circle-1 {
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #ff6b9d, #ff4081 60%, transparent 80%);
+      top: 20%;
+      left: 15%;
+      animation: circleFloat1 12s ease-in-out infinite;
+    }
+
+    .circle-2 {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 50% 50%, #00e5a8, #00c794 60%, transparent 80%);
+      top: 60%;
+      right: 20%;
+      animation: circleFloat2 15s ease-in-out infinite;
+    }
+
+    .circle-3 {
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 70% 70%, #6ea8ff, #4f8fff 60%, transparent 80%);
+      top: 40%;
+      left: 60%;
+      animation: circleFloat3 18s ease-in-out infinite;
+    }
+
+    .circle-4 {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 40% 60%, #ffd93d, #ffb300 60%, transparent 80%);
+      top: 10%;
+      right: 40%;
+      animation: circleFloat4 20s ease-in-out infinite;
+    }
+
+    .circle-5 {
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle at 60% 40%, #ff6b9d, #e91e63 50%, transparent 75%);
+      top: 75%;
+      left: 25%;
+      animation: circleFloat5 14s ease-in-out infinite;
+    }
+
+    .circle-6 {
+      width: 65px;
+      height: 65px;
+      background: radial-gradient(circle at 30% 70%, #9c27b0, #673ab7 50%, transparent 75%);
+      top: 30%;
+      right: 15%;
+      animation: circleFloat6 16s ease-in-out infinite;
+    }
+
+    @keyframes circleFloat1 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(40px, -30px) rotate(90deg) scale(1.2); }
+      50% { transform: translate(-20px, 35px) rotate(180deg) scale(0.8); }
+      75% { transform: translate(30px, 20px) rotate(270deg) scale(1.1); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    @keyframes circleFloat2 {
+      0% { transform: translate(0, 0) scale(1); }
+      20% { transform: translate(-35px, 25px) scale(1.3); }
+      40% { transform: translate(25px, -40px) scale(0.7); }
+      60% { transform: translate(-15px, -25px) scale(1.1); }
+      80% { transform: translate(40px, 15px) scale(0.9); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes circleFloat3 {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      30% { transform: translate(-25px, 40px) rotate(108deg); }
+      60% { transform: translate(35px, -20px) rotate(216deg); }
+      90% { transform: translate(-10px, 25px) rotate(324deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    @keyframes circleFloat4 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(-30px, 35px) rotate(120deg) scale(1.4); }
+      66% { transform: translate(45px, -25px) rotate(240deg) scale(0.6); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    @keyframes circleFloat5 {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      20% { transform: translate(35px, -20px) rotate(72deg) scale(1.3); }
+      40% { transform: translate(-25px, 40px) rotate(144deg) scale(0.8); }
+      60% { transform: translate(30px, 25px) rotate(216deg) scale(1.2); }
+      80% { transform: translate(-40px, -15px) rotate(288deg) scale(0.9); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    @keyframes circleFloat6 {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      25% { transform: translate(-20px, 30px) scale(1.1) rotate(90deg); }
+      50% { transform: translate(40px, -15px) scale(0.7) rotate(180deg); }
+      75% { transform: translate(-35px, -30px) scale(1.3) rotate(270deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(360deg); }
+    }
+
+    .interactive-card:hover .circle {
+      filter: blur(12px);
+      opacity: 0.9;
+    }
+
+    .interactive-card:hover .circle-1 {
+      animation-duration: 8s;
+    }
+
+    .interactive-card:hover .circle-2 {
+      animation-duration: 10s;
+    }
+
+    .interactive-card:hover .circle-3 {
+      animation-duration: 12s;
+    }
+
+    .interactive-card:hover .circle-4 {
+      animation-duration: 14s;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+
+    .card {
+      position: relative; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+      transition: transform .25s ease, box-shadow .3s ease, border-color .25s ease;
+      transform-style: preserve-3d;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.5); border-color: rgba(120,141,255,0.45); }
+
+    .card::after { content: ""; position: absolute; inset: -40%; background: radial-gradient(60% 60% at var(--mx, 50%) var(--my, 50%), rgba(91,157,255,.18), transparent 60%);
+      opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+    .card:hover::after { opacity: 1; }
+
+    .card h3 { margin: 12px 0 6px; font-size: 18px; letter-spacing: .3px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+    .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 10px; border-radius: 999px; color: #0a0f18;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); font-weight: 800; letter-spacing: .3px; box-shadow: 0 8px 24px rgba(91,157,255,.35); }
+
+    .card .actions { 
+      display: flex; 
+      gap: 12px; 
+      margin-top: 16px; 
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card .actions a { 
+      flex: 1; 
+      text-align: center; 
+      min-width: 0;
+      white-space: nowrap;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    footer { color: var(--muted); border-top: 1px solid var(--border); background: linear-gradient(0deg, rgba(10,14,24,0.8), rgba(10,14,24,0.4)); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 20px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+
+    /* Preview Modal Styles */
+    .preview-modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000;
+      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .preview-modal.active { display: flex; }
+    
+    .preview-content {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      max-width: 90vw; max-height: 90vh; width: 800px; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+    
+    .preview-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    
+    .preview-title {
+      font-size: 20px; font-weight: 800; margin: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    
+    .close-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; color: var(--text);
+      cursor: pointer; transition: all 0.2s ease; font-size: 14px;
+    }
+    .close-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+    
+    .preview-iframe {
+      width: 100%; height: 500px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg-1);
+    }
+    
+    .preview-description {
+      margin: 16px 0; color: var(--muted); font-size: 14px; line-height: 1.5;
+    }
+    
+    .preview-actions {
+      display: flex; gap: 12px; margin-top: 20px; justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } .hero .art { height: 220px; } }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .preview-content { width: 95vw; padding: 16px; }
+      .preview-iframe { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob" aria-hidden="true"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./index.html" aria-label="Apex Studio home">
+        <span class="logo">
+          <span class="inner-glow"></span>
+        </span>
+        <strong>Apex Studio</strong>
+      </a>
+      <nav class="nav-links">
+        <a href="./portfolio/index.html">Portfolio</a>
+        <a href="./todo/index.html">To‑Do / Notes</a>
+        <a href="./products/index.html">Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>Ultra‑responsive Dark UI Projects</h1>
+          <p>Explore three polished web apps with immersive dark themes, glassmorphism, subtle motion, and mobile‑first responsiveness. Built with semantic HTML, modern CSS, and progressive JavaScript.</p>
+          <div class="cta">
+            <a class="btn" href="./portfolio/index.html">Open Portfolio</a>
+            <a class="btn secondary" href="./todo/index.html">Open To‑Do/Notes</a>
+            <a class="btn secondary" href="./products/index.html">Open Products</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="floating-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+            <div class="circle circle-4"></div>
+            <div class="circle circle-5"></div>
+            <div class="circle circle-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Project shortcuts">
+        <article class="card tilt" tabindex="0">
+          <span class="chip">Portfolio</span>
+          <h3>Personal Portfolio Website</h3>
+          <p>Multi‑page site with About, Projects, and Contact. Responsive layout, animated details, and delightful micro‑interactions.</p>
+          <div class="actions">
+            <a class="btn" href="./portfolio/index.html">Launch</a>
+            <a class="btn secondary" href="#" onclick="preview('portfolio')">Preview</a>
+          </div>
+        </article>
+
+        <article class="card tilt" tabindex="0">
+          <span class="chip">To‑Do / Notes</span>
+          <h3>LocalStorage Productivity App</h3>
+          <p>Create, edit, and persist tasks or notes in your browser. Fast, offline‑friendly, with keyboard shortcuts and filters.</p>
+          <div class="actions">
+            <a class="btn" href="./todo/index.html">Launch</a>
+            <a class="btn secondary" href="#" onclick="preview('todo')">Preview</a>
+          </div>
+        </article>
+
+        <article class="card tilt" tabindex="0">
+          <span class="chip">Products</span>
+          <h3>Product Listing with Filters</h3>
+          <p>Filter by category and price; sort by rating or price. Animated grid, empty states, and instant interactions.</p>
+          <div class="actions">
+            <a class="btn" href="./products/index.html">Launch</a>
+            <a class="btn secondary" href="#" onclick="preview('products')">Preview</a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© Apex Studio</span>
+      <span>Dark Theme • Responsive • Animated UI</span>
+    </div>
+  </footer>
+
+  <!-- Preview Modal -->
+  <div class="preview-modal" id="previewModal">
+    <div class="preview-content">
+      <div class="preview-header">
+        <h2 class="preview-title" id="previewTitle">App Preview</h2>
+        <button class="close-btn" onclick="closePreview()">✕ Close</button>
+      </div>
+      <div class="preview-description" id="previewDescription">
+        Loading preview...
+      </div>
+      <iframe class="preview-iframe" id="previewFrame" src="" frameborder="0"></iframe>
+      <div class="preview-actions">
+        <a class="btn" id="previewLaunchBtn" href="#" target="_blank">🚀 Launch Full App</a>
+        <button class="btn secondary" onclick="closePreview()">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple 3D tilt effect and dynamic glow follow for cards
+    const cards = document.querySelectorAll('.card.tilt');
+    const damp = (a, b, t = 0.1) => a + (b - a) * t;
+
+    cards.forEach(card => {
+      let rx = 0, ry = 0, trX = 0, trY = 0;
+      const bounds = () => card.getBoundingClientRect();
+
+      function onMove(e){
+        const b = bounds();
+        const px = (e.clientX - b.left) / b.width;
+        const py = (e.clientY - b.top) / b.height;
+        const rrx = (py - 0.5) * -10; // rotateX
+        const rry = (px - 0.5) * 10;  // rotateY
+        rx = rrx; ry = rry; trX = (px * 100); trY = (py * 100);
+        card.style.setProperty('--mx', `${px*100}%`);
+        card.style.setProperty('--my', `${py*100}%`);
+      }
+      function onLeave(){ rx = 0; ry = 0; }
+
+      let raf;
+      const loop = () => {
+        const crx = parseFloat(card.dataset.rx||0); const cry = parseFloat(card.dataset.ry||0);
+        const nrx = damp(crx, rx, 0.12); const nry = damp(cry, ry, 0.12);
+        card.dataset.rx = nrx; card.dataset.ry = nry;
+        card.style.transform = `perspective(900px) rotateX(${nrx}deg) rotateY(${nry}deg)`;
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+
+      card.addEventListener('mousemove', onMove);
+      card.addEventListener('mouseleave', onLeave);
+      card.addEventListener('focus', () => card.classList.add('focus')); // accessibility noop
+      card.addEventListener('blur', () => card.classList.remove('focus'));
+    });
+
+    // Interactive preview functionality
+    function preview(which) {
+      const modal = document.getElementById('previewModal');
+      const title = document.getElementById('previewTitle');
+      const description = document.getElementById('previewDescription');
+      const iframe = document.getElementById('previewFrame');
+      const launchBtn = document.getElementById('previewLaunchBtn');
+      
+      const appData = {
+        portfolio: {
+          title: '🎨 Portfolio Website Preview',
+          description: 'A multi-page personal portfolio with About, Projects, and Contact sections. Features responsive design, smooth animations, and modern dark theme.',
+          url: './portfolio/index.html',
+          launchUrl: './portfolio/index.html'
+        },
+        todo: {
+          title: '📝 To-Do/Notes App Preview',
+          description: 'A productivity app with localStorage persistence. Create, edit, and organize tasks with filters, search, and keyboard shortcuts.',
+          url: './todo/index.html',
+          launchUrl: './todo/index.html'
+        },
+        products: {
+          title: '🛍️ Product Listing Preview',
+          description: 'An interactive product catalog with filtering by category and price, sorting options, and animated grid layout.',
+          url: './products/index.html',
+          launchUrl: './products/index.html'
+        }
+      };
+      
+      const app = appData[which];
+      if (!app) return;
+      
+      // Update modal content
+      title.textContent = app.title;
+      description.textContent = app.description;
+      launchBtn.href = app.launchUrl;
+      
+      // Load the app in iframe
+      iframe.src = app.url;
+      
+      // Show modal with animation
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      
+      // Add escape key listener
+      document.addEventListener('keydown', handleEscapeKey);
+    }
+    
+    function closePreview() {
+      const modal = document.getElementById('previewModal');
+      const iframe = document.getElementById('previewFrame');
+      
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Restore scrolling
+      iframe.src = ''; // Clear iframe to stop any running scripts
+      
+      // Remove escape key listener
+      document.removeEventListener('keydown', handleEscapeKey);
+    }
+    
+    function handleEscapeKey(event) {
+      if (event.key === 'Escape') {
+        closePreview();
+      }
+    }
+    
+    // Close modal when clicking outside the content
+    document.getElementById('previewModal').addEventListener('click', function(event) {
+      if (event.target === this) {
+        closePreview();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Skills Enhancement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">Frontend Skills</h1>
+            <ul class="nav-menu">
+                <li><a href="#objective" class="nav-link">Objective</a></li>
+                <li><a href="#contact-form" class="nav-link">Contact Form</a></li>
+                <li><a href="#validation" class="nav-link">Validation</a></li>
+                <li><a href="#layout" class="nav-link">Layout</a></li>
+                <li><a href="#todo" class="nav-link">To-Do List</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Frontend Skills Enhancement</h1>
+                    <p class="hero-subtitle">Master Modern Web Development</p>
+                    <div class="hero-description">
+                        <p>Dive deep into HTML5, CSS3, and JavaScript to build stunning, interactive web experiences. This comprehensive learning path covers everything from basic form handling to advanced DOM manipulation.</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Learning Steps</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Interactive Features</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Hands-on Practice</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objective Section -->
+        <section id="objective" class="section">
+            <div class="container">
+                <h2 class="section-title">Learning Objectives</h2>
+                <div class="objectives-grid">
+                    <div class="objective-card glass-card">
+                        <div class="objective-icon">🎨</div>
+                        <h3>CSS Mastery</h3>
+                        <p>Learn advanced CSS techniques including Flexbox, Grid, animations, and responsive design patterns.</p>
+                        <ul class="objective-features">
+                            <li>Glassmorphism effects</li>
+                            <li>Custom animations</li>
+                            <li>Responsive layouts</li>
+                            <li>Dark theme design</li>
+                        </ul>
+                    </div>
+                    <div class="objective-card glass-card">
+                        <div class="objective-icon">⚡</div>
+                        <h3>JavaScript Power</h3>
+                        <p>Master DOM manipulation, event handling, form validation, and local storage management.</p>
+                        <ul class="objective-features">
+                            <li>Form validation</li>
+                            <li>DOM manipulation</li>
+                            <li>Event handling</li>
+                            <li>Local storage</li>
+                        </ul>
+                    </div>
+                    <div class="objective-card glass-card">
+                        <div class="objective-icon">📱</div>
+                        <h3>Responsive Design</h3>
+                        <p>Create layouts that work seamlessly across all devices using modern CSS techniques.</p>
+                        <ul class="objective-features">
+                            <li>Mobile-first approach</li>
+                            <li>Flexible grid systems</li>
+                            <li>Adaptive components</li>
+                            <li>Touch-friendly UI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1: Contact Form -->
+        <section id="contact-form" class="section slide-up">
+            <div class="container">
+                <h2 class="section-title">Step 1: Create a Contact Form</h2>
+                <p class="section-subtitle">Build forms with various input fields.</p>
+                
+                <form class="contact-form glass-card" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Step 2: Form Validation -->
+        <section id="validation" class="section fade-in">
+            <div class="container">
+                <h2 class="section-title">Step 2: JavaScript Form Validation</h2>
+                <p class="section-subtitle">Use JavaScript to ensure form data is valid.</p>
+                
+                <div class="validation-demo glass-card">
+                    <h3>Validation Features:</h3>
+                    <ul>
+                        <li>Required field validation</li>
+                        <li>Email format validation using regex</li>
+                        <li>Real-time error messages with animations</li>
+                        <li>Success confirmation with visual feedback</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Responsive Layout -->
+        <section id="layout" class="section slide-up">
+            <div class="container">
+                <h2 class="section-title">Step 3: Responsive Layout</h2>
+                <p class="section-subtitle">Build layouts that adapt to different screen sizes.</p>
+                
+                <div class="layout-demo">
+                    <div class="grid-container">
+                        <div class="grid-item glass-card">
+                            <h3>Flexbox Navigation</h3>
+                            <p>Responsive navigation using Flexbox</p>
+                        </div>
+                        <div class="grid-item glass-card">
+                            <h3>CSS Grid Content</h3>
+                            <p>Content sections using CSS Grid</p>
+                        </div>
+                        <div class="grid-item glass-card">
+                            <h3>Media Queries</h3>
+                            <p>Breakpoints for mobile, tablet, desktop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Dynamic To-Do List -->
+        <section id="todo" class="section fade-in">
+            <div class="container">
+                <h2 class="section-title">Step 4: Dynamic To-Do List</h2>
+                <p class="section-subtitle">Learn DOM manipulation with JavaScript.</p>
+                
+                <div class="todo-container glass-card">
+                    <div class="todo-input-section">
+                        <input type="text" id="todoInput" placeholder="Add a new task..." class="todo-input">
+                        <button id="addTodoBtn" class="add-btn">Add Task</button>
+                    </div>
+                    
+                    <ul id="todoList" class="todo-list"></ul>
+                    
+                    <div class="todo-stats">
+                        <span id="todoCount">0 tasks remaining</span>
+                        <button id="clearCompleted" class="clear-btn">Clear Completed</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Showcase -->
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title">Skills Demonstrated</h2>
+                <div class="skills-grid">
+                    <div class="skill-category glass-card">
+                        <h3 class="skill-title">HTML5 Features</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <span class="skill-name">Semantic Elements</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Form Controls</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Accessibility</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category glass-card">
+                        <h3 class="skill-title">CSS3 Mastery</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <span class="skill-name">Flexbox & Grid</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="98%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Animations</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="92%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Responsive Design</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="96%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category glass-card">
+                        <h3 class="skill-title">JavaScript ES6+</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <span class="skill-name">DOM Manipulation</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="94%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Event Handling</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="91%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Local Storage</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo -->
+        <section id="demo" class="section">
+            <div class="container">
+                <h2 class="section-title">Interactive Demonstrations</h2>
+                <div class="demo-grid">
+                    <div class="demo-card glass-card">
+                        <h3>Color Theme Switcher</h3>
+                        <p>Experience different color variations of the dark theme</p>
+                        <div class="theme-switcher">
+                            <button class="theme-btn active" data-theme="cyan">Cyan</button>
+                            <button class="theme-btn" data-theme="purple">Purple</button>
+                            <button class="theme-btn" data-theme="orange">Orange</button>
+                            <button class="theme-btn" data-theme="green">Green</button>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card glass-card">
+                        <h3>Animation Playground</h3>
+                        <p>Test different animation effects and transitions</p>
+                        <div class="animation-demo">
+                            <div class="demo-box" id="animationBox">Hover Me!</div>
+                            <div class="animation-controls">
+                                <button class="anim-btn" data-animation="bounce">Bounce</button>
+                                <button class="anim-btn" data-animation="rotate">Rotate</button>
+                                <button class="anim-btn" data-animation="pulse">Pulse</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card glass-card">
+                        <h3>Responsive Preview</h3>
+                        <p>See how the layout adapts to different screen sizes</p>
+                        <div class="responsive-demo">
+                            <button class="device-btn active" data-device="desktop">Desktop</button>
+                            <button class="device-btn" data-device="tablet">Tablet</button>
+                            <button class="device-btn" data-device="mobile">Mobile</button>
+                        </div>
+                        <div class="device-preview" id="devicePreview">
+                            <div class="preview-content">Responsive Layout Preview</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Progress -->
+        <section id="progress" class="section">
+            <div class="container">
+                <h2 class="section-title">Learning Progress Tracker</h2>
+                <div class="progress-container glass-card">
+                    <div class="progress-header">
+                        <h3>Your Frontend Journey</h3>
+                        <span class="overall-progress">75% Complete</span>
+                    </div>
+                    
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <div class="step-icon">✓</div>
+                            <div class="step-content">
+                                <h4>HTML Structure</h4>
+                                <p>Master semantic HTML and form elements</p>
+                                <div class="step-progress">
+                                    <div class="step-bar completed"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-step completed">
+                            <div class="step-icon">✓</div>
+                            <div class="step-content">
+                                <h4>CSS Styling</h4>
+                                <p>Learn advanced CSS techniques and animations</p>
+                                <div class="step-progress">
+                                    <div class="step-bar completed"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-step active">
+                            <div class="step-icon">⚡</div>
+                            <div class="step-content">
+                                <h4>JavaScript Interactivity</h4>
+                                <p>Add dynamic behavior and user interactions</p>
+                                <div class="step-progress">
+                                    <div class="step-bar" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-step">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-content">
+                                <h4>Advanced Features</h4>
+                                <p>Implement complex functionality and optimization</p>
+                                <div class="step-progress">
+                                    <div class="step-bar" style="width: 25%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Frontend Skills Enhancement. Built with HTML, CSS & JavaScript.</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon">GitHub</a>
+                <a href="#" class="social-icon">LinkedIn</a>
+                <a href="#" class="social-icon">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
